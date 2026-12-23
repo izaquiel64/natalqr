@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Gift, Heart, Music2, QrCode, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { Gift, Heart, QrCode, Sparkles } from "lucide-react";
 
 const MESSAGE = "O Natal é tempo de renovar a esperança em cada coração, reacender sonhos e fortalecer a fé em dias melhores.\n\nEntre luzes, abraços e lembranças especiais, essa celebração inspira união, gratidão e amor verdadeiro.\n\nQue cada mensagem natalina seja um convite para cultivar alegria, paz e recomeços cheios de significado.";
 const AUDIO_SRC = "/music/mensagem-natal-01.m4a";
@@ -28,7 +28,6 @@ function useTypewriter(text: string, active: boolean, speed = 30) {
 export default function Home() {
   const [opened, setOpened] = useState(false);
   const [showQr, setShowQr] = useState(false);
-  const [musicOn, setMusicOn] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const typedMessage = useTypewriter(MESSAGE, opened);
 
@@ -42,18 +41,7 @@ export default function Home() {
     setOpened(true);
     const audio = audioRef.current;
     if (audio) {
-      void audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false));
-    }
-  };
-
-  const toggleMusic = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (musicOn) {
-      audio.pause();
-      setMusicOn(false);
-    } else {
-      void audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false));
+      void audio.play().catch(() => undefined);
     }
   };
 
@@ -90,14 +78,6 @@ export default function Home() {
         )}
       </section>
 
-      <footer className="bottom-area">
-        <div className="music-control">
-          <button className={`sound-button ${musicOn ? "playing" : ""}`} onClick={toggleMusic} aria-label={musicOn ? "Pausar música" : "Tocar música"}>{musicOn ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
-          <div><strong>Música desta mensagem</strong><span>{musicOn ? "tocando agora" : "toque para ativar"}</span></div>
-          <Music2 className="music-note" size={17} aria-hidden="true" />
-        </div>
-        <p className="footer-note"><Music2 size={13} /> uma trilha escolhida para este momento</p>
-      </footer>
       <audio ref={audioRef} src={AUDIO_SRC} preload="metadata" loop />
 
       {showQr && <div className="qr-modal-backdrop" onClick={() => setShowQr(false)}><div className="qr-modal" onClick={(event) => event.stopPropagation()}><button className="close-qr" onClick={() => setShowQr(false)}>×</button><QrCode size={23} /><h2>Compartilhe esta surpresa</h2><p>Escaneie ou envie este QR Code para alguém especial.</p><img src={qrUrl} alt="QR Code para abrir a mensagem de Natal" /><small>aponte a câmera do celular</small></div></div>}
