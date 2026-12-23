@@ -1,8 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Gift, Heart, QrCode, Sparkles } from "lucide-react";
 
-const MESSAGE = "O Natal é tempo de renovar a esperança em cada coração, reacender sonhos e fortalecer a fé em dias melhores.\n\nEntre luzes, abraços e lembranças especiais, essa celebração inspira união, gratidão e amor verdadeiro.\n\nQue cada mensagem natalina seja um convite para cultivar alegria, paz e recomeços cheios de significado.";
-const AUDIO_SRC = "/music/mensagem-natal-01.mp3";
+const MESSAGE_SETS = [
+  {
+    message: "O Natal é tempo de renovar a esperança em cada coração, reacender sonhos e fortalecer a fé em dias melhores.\n\nEntre luzes, abraços e lembranças especiais, essa celebração inspira união, gratidão e amor verdadeiro.\n\nQue cada mensagem natalina seja um convite para cultivar alegria, paz e recomeços cheios de significado.",
+    audio: "/music/mensagem-natal-01.mp3",
+  },
+  {
+    message: "Enquanto as crianças sonham com presentes debaixo da árvore e os adultos relembram os momentos preciosos do passado, lembre-se de que o Natal é um tempo para renovar nossos laços familiares e amizades.\n\nÉ uma oportunidade para expressarmos gratidão por aqueles que tornam nossas vidas especiais e para demonstrar amor e carinho, pois são essas conexões que tornam a vida verdadeiramente rica.",
+    audio: "/music/mensagem-natal-02.mp3",
+  },
+];
 
 function useTypewriter(text: string, active: boolean, speed = 60) {
   const [visible, setVisible] = useState("");
@@ -29,7 +37,8 @@ export default function Home() {
   const [opened, setOpened] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const typedMessage = useTypewriter(MESSAGE, opened);
+  const selectedSet = useMemo(() => MESSAGE_SETS[Math.floor(Math.random() * MESSAGE_SETS.length)], []);
+  const typedMessage = useTypewriter(selectedSet.message, opened);
 
   useEffect(() => () => {
     audioRef.current?.pause();
@@ -78,7 +87,7 @@ export default function Home() {
         )}
       </section>
 
-      <audio ref={audioRef} src={AUDIO_SRC} preload="metadata" loop />
+      <audio ref={audioRef} src={selectedSet.audio} preload="metadata" loop />
 
       {showQr && <div className="qr-modal-backdrop" onClick={() => setShowQr(false)}><div className="qr-modal" onClick={(event) => event.stopPropagation()}><button className="close-qr" onClick={() => setShowQr(false)}>×</button><QrCode size={23} /><h2>Compartilhe esta surpresa</h2><p>Escaneie ou envie este QR Code para alguém especial.</p><img src={qrUrl} alt="QR Code para abrir a mensagem de Natal" /><small>aponte a câmera do celular</small></div></div>}
     </main>
