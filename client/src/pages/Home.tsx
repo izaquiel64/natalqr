@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Gift, Heart, QrCode, Sparkles } from "lucide-react";
 
 const MESSAGE = "O Natal é tempo de renovar a esperança em cada coração, reacender sonhos e fortalecer a fé em dias melhores.\n\nEntre luzes, abraços e lembranças especiais, essa celebração inspira união, gratidão e amor verdadeiro.\n\nQue cada mensagem natalina seja um convite para cultivar alegria, paz e recomeços cheios de significado.";
-const AUDIO_SRC = "/music/mensagem-natal-01.m4a";
+const AUDIO_SRC = "/music/mensagem-natal-01.mp3";
 
 function useTypewriter(text: string, active: boolean, speed = 30) {
   const [visible, setVisible] = useState("");
