@@ -35,11 +35,11 @@ Uma experiência em fluxo vertical curto: cabeçalho mínimo, foco central que a
 
 ### Interaction Philosophy
 
-O visitante toca uma única vez para abrir a surpresa; esse gesto inicia a animação e a música respeitando as políticas de autoplay dos navegadores. O som continua sob controle visível e o QR Code pode ser aberto ou fechado sem interromper a mensagem.
+O visitante toca uma única vez para abrir a surpresa. Quando cada cartão receber seu áudio próprio, esse gesto poderá iniciar a faixa enviada respeitando as políticas de autoplay dos navegadores. O QR Code pode ser aberto ou fechado sem interromper a mensagem.
 
 ### Animation
 
-Entrada com elevação suave, texto digitado caractere por caractere, cursor piscando e equalizador oscilando quando a música está ativa. As partículas de neve são lentas, com baixa opacidade para não competir com a leitura.
+Entrada com elevação suave e, quando a mensagem for adicionada, texto digitado caractere por caractere. As partículas de neve são lentas, com baixa opacidade para não competir com a leitura.
 
 ### Typography System
 
